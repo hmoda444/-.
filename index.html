@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>دولاب الحظ</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#111;
+color:white;
+}
+
+h1{
+margin-top:20px;
+}
+
+#wheel{
+margin:auto;
+margin-top:20px;
+width:400px;
+height:400px;
+border-radius:50%;
+border:8px solid white;
+position:relative;
+overflow:hidden;
+}
+
+.slice{
+position:absolute;
+width:50%;
+height:50%;
+transform-origin:100% 100%;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+font-size:20px;
+cursor:pointer;
+}
+
+textarea{
+width:300px;
+height:120px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎡 دولاب الحظ</h1>
+
+<p>اكتب الأسماء أو الخيارات (كل اسم بسطر)</p>
+
+<textarea id="names"></textarea>
+<br>
+
+<button onclick="createWheel()">إنشاء الدولاب</button>
+<button onclick="spin()">لف الدولاب</button>
+
+<div id="wheel"></div>
+
+<script>
+
+let items = [];
+let angle = 0;
+
+function createWheel(){
+
+const wheel = document.getElementById("wheel");
+wheel.innerHTML="";
+
+items = document.getElementById("names").value.split("\n");
+
+let sliceAngle = 360/items.length;
+
+items.forEach((item,i)=>{
+
+let slice = document.createElement("div");
+slice.className="slice";
+
+slice.style.background=
+`hsl(${i*360/items.length},70%,50%)`;
+
+slice.style.transform=
+`rotate(${i*sliceAngle}deg) skewY(${90-sliceAngle}deg)`;
+
+wheel.appendChild(slice);
+
+});
+
+}
+
+function spin(){
+
+let random = Math.floor(Math.random()*360)+720;
+
+angle += random;
+
+document.getElementById("wheel").style.transition="5s";
+document.getElementById("wheel").style.transform=
+`rotate(${angle}deg)`;
+
+}
+
+</script>
+
+</body>
+</html>
